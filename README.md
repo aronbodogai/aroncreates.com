@@ -37,6 +37,18 @@ Collections are defined in `tina/collections`. Page blocks live in
 `src/components/blocks` — each has a `.astro` renderer and a `.template.ts`
 schema, and both must be registered for a block to appear in the editor.
 
+## Seasonal logo
+
+From 1 to 31 December the logo wears a Santa hat (`public/favicon-christmas.svg`)
+in the header, the home hero, and the browser tab. It reverts on 1 January.
+
+Nothing is scheduled. Pages ship both logos, and an inline script in
+`src/components/BaseHead.astro` checks the visitor's own clock to pick one, so it
+repeats every year without a deploy. Without JavaScript the normal logo shows.
+
+Only `/favicon.svg` has a Christmas variant. If you change the logo, add a
+matching pair in `src/lib/season.ts`, otherwise it simply stays as is.
+
 ## Deploying
 
 Cloudflare Workers Builds deploys `main` on push. It needs:
