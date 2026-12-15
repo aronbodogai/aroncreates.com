@@ -39,15 +39,18 @@ schema, and both must be registered for a block to appear in the editor.
 
 ## Seasonal logo
 
-From 1 to 31 December the logo wears a Santa hat (`public/favicon-christmas.svg`)
-in the header, the home hero, and the browser tab. It reverts on 1 January.
+From 1 to 31 December the logo wears a Santa hat in the header, the home hero,
+and the browser tab. It reverts on 1 January.
 
 Nothing is scheduled. Pages ship both logos, and an inline script in
 `src/components/BaseHead.astro` checks the visitor's own clock to pick one, so it
 repeats every year without a deploy. Without JavaScript the normal logo shows.
 
-Only `/favicon.svg` has a Christmas variant. If you change the logo, add a
-matching pair in `src/lib/season.ts`, otherwise it simply stays as is.
+The logo lives in three places that must match: `src/components/Logo.astro` draws
+it on the page, where it follows the site theme, and `public/favicon.svg` and
+`public/favicon-christmas.svg` are the tab icons. The inline version is used
+wherever the CMS image is `/favicon.svg`. Any other image renders as a plain
+`<img>` with no Santa hat.
 
 ## Deploying
 

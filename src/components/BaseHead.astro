@@ -3,7 +3,7 @@
 // all pages through the use of the <BaseHead /> component.
 import '../styles/global.css';
 import { ClientRouter } from 'astro:transitions';
-import { CHRISTMAS_LOGO } from '../lib/season';
+import { CHRISTMAS_LOGO, LOGO } from '../lib/season';
 
 interface Props {
 	title: string;
@@ -39,7 +39,7 @@ const { title, description, image = '/og-default.jpg' } = Astro.props;
 <!-- Global Metadata -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="icon" type="image/svg+xml" href={LOGO} />
 <script is:inline define:vars={{ christmasLogo: CHRISTMAS_LOGO }}>
 	// Pages are prerendered, so the date check has to happen in the visitor's
 	// browser: that is what makes the December logo come and go with no
