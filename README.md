@@ -29,13 +29,22 @@ you change the build command, keep that step, or the admin UI ships publicly.
 
 | Path | What it is |
 | --- | --- |
-| `src/content/page` | Block-composed pages (`home`, `about`) |
+| `src/content/page` | Block-composed pages (`home`, `projects`, `about`) |
 | `src/content/blog` | Blog posts, MDX |
 | `src/content/config` | Site title, nav, footer links |
 
 Collections are defined in `tina/collections`. Page blocks live in
 `src/components/blocks` — each has a `.astro` renderer and a `.template.ts`
 schema, and both must be registered for a block to appear in the editor.
+
+### Adding a project
+
+The projects page is one `projects` block in `src/content/page/projects.mdx`, so
+it can be edited in Tina or by hand. Each project takes a 1280 × 800 WebP
+screenshot in `public/images/projects`. These are shown at about a third of that
+size, so crop to one readable detail instead of a whole page, and use the dark
+theme where the project has one. Leave `source` empty
+to hide that link.
 
 ## Seasonal logo
 
