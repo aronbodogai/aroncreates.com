@@ -3,6 +3,7 @@
 // all pages through the use of the <BaseHead /> component.
 import '../styles/global.css';
 import { ClientRouter } from 'astro:transitions';
+import { CHRISTMAS_LOGO } from '../lib/season';
 
 interface Props {
 	title: string;
@@ -39,6 +40,20 @@ const { title, description, image = '/og-default.jpg' } = Astro.props;
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<script is:inline define:vars={{ christmasLogo: CHRISTMAS_LOGO }}>
+	// Pages are prerendered, so the date check has to happen in the visitor's
+	// browser: that is what makes the December logo come and go with no
+	// rebuild or cron. Sits after the icon <link> because it rewrites it.
+	function applySeason() {
+		if (new Date().getMonth() !== 11) return;
+		document.documentElement.dataset.season = 'christmas';
+		const icon = document.querySelector('link[rel="icon"]');
+		if (icon) icon.href = christmasLogo;
+	}
+	applySeason();
+	// ClientRouter restores the prerendered <html> and <head> on navigation.
+	document.addEventListener('astro:after-swap', applySeason);
+</script>
 <meta name="generator" content={Astro.generator} />
 
 <!-- Tina Cloud rewrites media URLs to assets.tina.io in production; warm the connection. -->

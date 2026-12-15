@@ -6,6 +6,9 @@
    not the prefers-color-scheme media query. */
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Set on <html> during December by the inline script in BaseHead.astro. */
+@custom-variant christmas (&:where([data-season='christmas'] *));
+
 /* Metric-matched Arial fallback so the Inter swap doesn't reflow text (CLS). */
 @font-face {
 	font-family: 'Inter Fallback';
