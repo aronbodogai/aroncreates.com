@@ -29,13 +29,22 @@ you change the build command, keep that step, or the admin UI ships publicly.
 
 | Path | What it is |
 | --- | --- |
-| `src/content/page` | Block-composed pages (`home`, `about`) |
+| `src/content/page` | Block-composed pages (`home`, `projects`, `about`) |
 | `src/content/blog` | Blog posts, MDX |
 | `src/content/config` | Site title, nav, footer links |
 
 Collections are defined in `tina/collections`. Page blocks live in
 `src/components/blocks` — each has a `.astro` renderer and a `.template.ts`
 schema, and both must be registered for a block to appear in the editor.
+
+### Adding a project
+
+The projects page is one `projects` block in `src/content/page/projects.mdx`, so
+it can be edited in Tina or by hand. Each project takes a 1280 × 800 WebP
+screenshot in `public/images/projects`. These are shown at about a third of that
+size, so crop to one readable detail instead of a whole page, and use the dark
+theme where the project has one. Leave `source` empty
+to hide that link.
 
 ## Audio narration
 
@@ -76,15 +85,18 @@ which serves byte ranges from the same files.
 
 ## Seasonal logo
 
-From 1 to 31 December the logo wears a Santa hat (`public/favicon-christmas.svg`)
-in the header, the home hero, and the browser tab. It reverts on 1 January.
+From 1 to 31 December the logo wears a Santa hat in the header, the home hero,
+and the browser tab. It reverts on 1 January.
 
 Nothing is scheduled. Pages ship both logos, and an inline script in
 `src/components/BaseHead.astro` checks the visitor's own clock to pick one, so it
 repeats every year without a deploy. Without JavaScript the normal logo shows.
 
-Only `/favicon.svg` has a Christmas variant. If you change the logo, add a
-matching pair in `src/lib/season.ts`, otherwise it simply stays as is.
+The logo lives in three places that must match: `src/components/Logo.astro` draws
+it on the page, where it follows the site theme, and `public/favicon.svg` and
+`public/favicon-christmas.svg` are the tab icons. The inline version is used
+wherever the CMS image is `/favicon.svg`. Any other image renders as a plain
+`<img>` with no Santa hat.
 
 ## Deploying
 

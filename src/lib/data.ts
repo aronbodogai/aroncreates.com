@@ -57,6 +57,7 @@ export type ContentBlock = Extract<PageBlock, { __typename: 'PageBlocksContent' 
 export type TestimonialBlock = Extract<PageBlock, { __typename: 'PageBlocksTestimonial' }>;
 export type VideoBlock = Extract<PageBlock, { __typename: 'PageBlocksVideo' }>;
 export type SplitBlock = Extract<PageBlock, { __typename: 'PageBlocksSplit' }>;
+export type ProjectsBlock = Extract<PageBlock, { __typename: 'PageBlocksProjects' }>;
 
 export type CmsConfigNav = NonNullable<NonNullable<CmsConfig['nav']>[number]>;
 export type CmsConfigContactLink = NonNullable<NonNullable<CmsConfig['contactLinks']>[number]>;
@@ -66,6 +67,7 @@ export type Action = NonNullable<NonNullable<HeroBlock['actions']>[number]>;
 export type ImageField = NonNullable<HeroBlock['image']>;
 export type FeatureItem = NonNullable<NonNullable<FeaturesBlock['items']>[number]>;
 export type StatItem = NonNullable<NonNullable<StatsBlock['stats']>[number]>;
+export type ProjectItem = NonNullable<NonNullable<ProjectsBlock['projects']>[number]>;
 export type TestimonialItem = NonNullable<NonNullable<TestimonialBlock['testimonials']>[number]>;
 
 /** Tina rich-text bodies are typed as `any` in the generated client; this is what `<TinaMarkdown>` expects. */
