@@ -11,6 +11,7 @@
 @custom-variant christmas (&:where([data-season='christmas'] *));
 @custom-variant march15 (&:where([data-season='march15'] *));
 @custom-variant easter (&:where([data-season='easter'] *));
+@custom-variant august20 (&:where([data-season='august20'] *));
 @custom-variant october23 (&:where([data-season='october23'] *));
 
 /* Metric-matched Arial fallback so the Inter swap doesn't reflow text (CLS). */

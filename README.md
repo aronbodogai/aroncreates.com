@@ -55,6 +55,7 @@ holidays, then goes back to normal:
 | --- | --- | --- |
 | `march15` | Cockade | 8 to 18 March |
 | `easter` | Bunny ears and an egg | A week before Easter Sunday until the Wednesday after |
+| `august20` | Holy Crown | 13 to 23 August |
 | `october23` | 1956 flag with the hole | 16 to 26 October |
 | `christmas` | Santa hat | 1 to 31 December |
 
