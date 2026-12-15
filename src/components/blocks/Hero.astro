@@ -6,25 +6,25 @@ import Button from '../ui/Button.astro';
 import Icon from '../ui/Icon.astro';
 import Aurora from '../space/Aurora.astro';
 import Starfield from '../space/Starfield.astro';
-import { cn } from '../../lib/cn';
-import { christmasVariant } from '../../lib/season';
+import Logo from '../Logo.astro';
+import { LOGO } from '../../lib/season';
 import type { HeroBlock } from '../../lib/data';
 
 interface Props { data: HeroBlock }
 
 const { data } = Astro.props;
 const actions = (data.actions ?? []).filter(a => a !== null);
-const christmasImage = christmasVariant(data.image?.src);
 ---
 <Section class="relative overflow-hidden">
 	<Aurora />
 	{data.starfield !== false && <Starfield count={70} class="text-foreground/20" />}
 	<div class="relative text-center sm:mx-auto lg:mr-auto">
 		<div data-tina-field={tinaField(data, 'image')} class="mx-auto mb-6 size-56 md:size-72">
-			{data.image?.src
-				? <Image src={data.image.src} alt={data.image.alt ?? ''} width={576} height={576} sizes="(min-width: 768px) 288px, 224px" format="webp" quality={80} fetchpriority="high" loading="eager" decoding="async" class={cn('size-full rounded-full object-cover', christmasImage && 'christmas:hidden')} />
+			{data.image?.src === LOGO
+				? <Logo class="size-full" label={data.image.alt ?? undefined} />
+				: data.image?.src
+				? <Image src={data.image.src} alt={data.image.alt ?? ''} width={576} height={576} sizes="(min-width: 768px) 288px, 224px" format="webp" quality={80} fetchpriority="high" loading="eager" decoding="async" class="size-full rounded-full object-cover" />
 				: ''}
-			{christmasImage && <img src={christmasImage} alt={data.image?.alt ?? ''} width="576" height="576" loading="lazy" decoding="async" class="hidden size-full rounded-full object-cover christmas:block" />}
 		</div>
 		{data.headline && <h1 data-tina-field={tinaField(data, 'headline')} class="mt-8 text-balance text-6xl md:text-7xl xl:text-[5.25rem] font-semibold tracking-tight">{data.headline}</h1>}
 		{data.tagline && <p data-tina-field={tinaField(data, 'tagline')} class="mx-auto mt-8 max-w-2xl text-balance text-lg text-muted-foreground">{data.tagline}</p>}
