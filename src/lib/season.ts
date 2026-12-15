@@ -1,7 +1,6 @@
 /**
- * The site logo and its December version, as browser tab icons. Pages are
- * prerendered, so the inline script in BaseHead.astro picks one from the
- * visitor's clock. On the page itself, Logo.astro draws both.
+ * The site logo, as the browser tab icon. Around a holiday the inline script in
+ * BaseHead.astro swaps it for /favicon-<season>.svg. On the page itself,
+ * Logo.astro draws every version.
  */
 export const LOGO = '/favicon.svg';
-export const CHRISTMAS_LOGO = '/favicon-christmas.svg';

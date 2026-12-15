@@ -48,18 +48,32 @@ to hide that link.
 
 ## Seasonal logo
 
-From 1 to 31 December the logo wears a Santa hat in the header, the home hero,
-and the browser tab. It reverts on 1 January.
+The logo changes in the header, the home hero, and the browser tab around these
+holidays, then goes back to normal:
 
-Nothing is scheduled. Pages ship both logos, and an inline script in
+| Season | Logo | Shown |
+| --- | --- | --- |
+| `march15` | Cockade | 8 to 18 March |
+| `easter` | Bunny ears and an egg | A week before Easter Sunday until the Wednesday after |
+| `october23` | 1956 flag with the hole | 16 to 26 October |
+| `christmas` | Santa hat | 1 to 31 December |
+
+When Easter is early enough to overlap with 15 March (next in 2035), the cockade
+finishes its run first.
+
+Nothing is scheduled. Pages ship every logo, and an inline script in
 `src/components/BaseHead.astro` checks the visitor's own clock to pick one, so it
-repeats every year without a deploy. Without JavaScript the normal logo shows.
+repeats every year without a deploy. It works out the date of Easter itself.
+Without JavaScript the normal logo shows.
 
-The logo lives in three places that must match: `src/components/Logo.astro` draws
-it on the page, where it follows the site theme, and `public/favicon.svg` and
-`public/favicon-christmas.svg` are the tab icons. The inline version is used
+Each logo is drawn in two places that must match: `src/components/Logo.astro`
+draws it on the page, where it follows the site theme, and `public/favicon.svg`
+and `public/favicon-<season>.svg` are the tab icons. The inline version is used
 wherever the CMS image is `/favicon.svg`. Any other image renders as a plain
-`<img>` with no Santa hat.
+`<img>` that never changes.
+
+To add a season, add a date check in `BaseHead.astro`, a `@custom-variant` in
+`src/styles/global.css`, the artwork in `Logo.astro`, and a tab icon.
 
 ## Deploying
 
