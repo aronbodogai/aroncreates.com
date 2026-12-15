@@ -1,0 +1,65 @@
+---
+import { tinaField } from '@tinacms/astro/tina-field';
+import Section from '../ui/Section.astro';
+import Icon from '../ui/Icon.astro';
+import { cn } from '../../lib/cn';
+import type { ProjectsBlock } from '../../lib/data';
+
+interface Props { data: ProjectsBlock }
+
+const { data } = Astro.props;
+const projects = (data.projects ?? []).filter(p => p !== null);
+
+// Falls back to the raw value: while a URL is being typed in the editor it is
+// not parseable yet, and that must not break the preview.
+const hostname = (url: string) => URL.canParse(url) ? new URL(url).hostname : url;
+---
+<Section class="max-w-6xl">
+	{data.headline && <h1 data-tina-field={tinaField(data, 'headline')} class="text-balance text-4xl font-semibold tracking-tight">{data.headline}</h1>}
+	{data.intro && <p data-tina-field={tinaField(data, 'intro')} class="mt-3 max-w-2xl text-pretty text-lg text-muted-foreground">{data.intro}</p>}
+	<ul class="mt-10 grid list-none gap-x-6 gap-y-12 p-0 sm:grid-cols-2 lg:grid-cols-6 lg:gap-x-8">
+		{projects.map((project, i) => (
+			<li data-tina-field={tinaField(project)} class={cn('group relative flex flex-col', project.featured ? 'lg:col-span-3' : 'lg:col-span-2')}>
+				<div data-tina-field={tinaField(project, 'image')} class="aspect-[16/10] overflow-hidden rounded-xl border bg-muted transition-colors group-hover:border-primary/60">
+					{project.image?.src && (
+						<img
+							src={project.image.src}
+							alt={project.image.alt ?? ''}
+							width="1280"
+							height="800"
+							loading={i < 2 ? 'eager' : 'lazy'}
+							fetchpriority={i === 0 ? 'high' : undefined}
+							decoding="async"
+							class="size-full object-cover object-left-top"
+						/>
+					)}
+				</div>
+				<h2 data-tina-field={tinaField(project, 'title')} class={cn('mt-4 text-balance font-semibold tracking-tight', project.featured ? 'text-xl lg:text-2xl' : 'text-xl lg:text-lg')}>
+					{project.url
+						? <a href={project.url} class="outline-none after:absolute after:inset-0 after:rounded-xl group-hover:underline focus-visible:after:ring-[3px] focus-visible:after:ring-ring/50 focus-visible:after:ring-offset-4 focus-visible:after:ring-offset-background">{project.title}</a>
+						: project.title}
+				</h2>
+				{project.description && <p data-tina-field={tinaField(project, 'description')} class={cn('mt-1.5 text-pretty text-muted-foreground', !project.featured && 'lg:text-sm lg:leading-relaxed')}>{project.description}</p>}
+				<div class="mt-auto flex items-center justify-between gap-4 pt-3 text-sm">
+					{project.url && (
+						<span data-tina-field={tinaField(project, 'url')} class="flex min-w-0 items-center gap-1 text-primary">
+							<span class="truncate">{hostname(project.url)}</span>
+							<Icon name="arrow-up-right" class="size-4 shrink-0" />
+						</span>
+					)}
+					{project.source && (
+						<a
+							href={project.source}
+							aria-label={`Source code for ${project.title}`}
+							data-tina-field={tinaField(project, 'source')}
+							class="relative z-10 -my-2 ml-auto flex shrink-0 items-center gap-1.5 rounded-md py-2 text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50"
+						>
+							<Icon name="brand-github" class="size-4" />
+							Source
+						</a>
+					)}
+				</div>
+			</li>
+		))}
+	</ul>
+</Section>
