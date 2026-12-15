@@ -46,6 +46,43 @@ size, so crop to one readable detail instead of a whole page, and use the dark
 theme where the project has one. Leave `source` empty
 to hide that link.
 
+## Audio narration
+
+Every blog post can carry a "Listen to this post" player. The audio is
+generated locally with [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M)
+(an open-weights TTS model, Apache 2.0) and committed like any other asset;
+nothing calls a TTS service at build or request time.
+
+```sh
+pnpm tts             # generate audio for new or edited posts
+pnpm tts --check     # list posts whose audio is missing or stale
+```
+
+Run it after writing or editing a post, then commit `public/audio/blog/` and
+`src/data/blog-audio.json` with the post. Unchanged posts are skipped: the
+manifest stores a hash of the narration text and voice settings, so a typo fix
+regenerates one file and a layout change regenerates none.
+
+- **Needs** [`uv`](https://docs.astral.sh/uv/). The first run provisions
+  Python, CPU PyTorch and Kokoro (about 1.5 GB of downloads, cached by uv and
+  Hugging Face). Generation runs at roughly 5× real time on CPU, so a
+  25-minute post takes about five minutes. For a GPU, switch the torch index
+  in `scripts/tts/synth.py` to `cu128`. Python dependencies are pinned in
+  `scripts/tts/synth.py.lock`; refresh with
+  `uv lock --script scripts/tts/synth.py --upgrade`.
+- **What is read**: title, headings, prose, lists, and word tables. Code
+  blocks, images and the trailing "Reference" link list are skipped, with a
+  short spoken cue where the text introduces them. `pnpm tts --text <slug>`
+  prints exactly what will be read.
+- **Pronunciation**: fix a misread word in `scripts/tts/lexicon.mjs`.
+  `pnpm tts --phonemes <slug>` shows what Kokoro will say.
+- **Voice and quality**: `SETTINGS` in `scripts/tts/generate.mjs` (voice
+  `af_heart`, 64 kbps mono MP3). Changing them regenerates every post.
+
+Workers static assets ignore `Range` headers, and Safari will not play media
+without them, so the player loads audio through `src/pages/listen/[file].ts`,
+which serves byte ranges from the same files.
+
 ## Seasonal logo
 
 From 1 to 31 December the logo wears a Santa hat in the header, the home hero,
